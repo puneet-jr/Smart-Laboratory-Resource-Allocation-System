@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: smartlab-api
+  datasource:
+    url: ${SMARTLAB_DB_URL:jdbc:postgresql://localhost:5432/smartlab}
+    username: ${SMARTLAB_DB_USER:smartlab}
+    password: ${SMARTLAB_DB_PASSWORD:smartlab}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+smartlab:
+  jwt:
+    # Development default only. Supply SMARTLAB_JWT_SECRET in every deployed environment.
+    secret: ${SMARTLAB_JWT_SECRET:ZGV2ZWxvcG1lbnQtb25seS1yZXBsYWNlLXRoaXMtd2l0aC1hLTMyLWJ5dGUtc2VjcmV0LXN0cmluZw==}
+    expiration-minutes: ${SMARTLAB_JWT_EXPIRATION_MINUTES:60}
+    refresh-expiration-days: ${SMARTLAB_REFRESH_EXPIRATION_DAYS:7}
+  lifecycle:
+    grace-minutes: ${SMARTLAB_GRACE_MINUTES:15}
+    offer-minutes: ${SMARTLAB_WAITLIST_OFFER_MINUTES:10}
+    reclamation-delay-ms: ${SMARTLAB_RECLAMATION_DELAY_MS:60000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,35 @@
+services:
+  api:
+    build:
+      context: .
+    environment:
+      SMARTLAB_DB_URL: jdbc:postgresql://postgres:5432/smartlab
+      SMARTLAB_DB_USER: smartlab
+      SMARTLAB_DB_PASSWORD: smartlab
+      SMARTLAB_JWT_SECRET: cHJvZHVjdGlvbi1zaG91bGQtc3VwcGx5LWEtcmFuZG9tLTMyLWJ5dGUtc2VjcmV0LWtleQ==
+      SMARTLAB_ADMIN_PASSWORD: change-this-before-any-demo
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartlab-postgres
+    environment:
+      POSTGRES_DB: smartlab
+      POSTGRES_USER: smartlab
+      POSTGRES_PASSWORD: smartlab
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartlab -d smartlab"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:

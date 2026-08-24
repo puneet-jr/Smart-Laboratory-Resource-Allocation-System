@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.smartlab.desktop.TechnicianConsoleController">
+    <top>
+        <VBox spacing="8" style="-fx-padding: 16;">
+            <Label text="Laboratory Occupancy" style="-fx-font-size: 22; -fx-font-weight: bold;"/>
+            <HBox spacing="8"><TextField fx:id="apiUrlField" text="http://localhost:8080" promptText="API URL"/><TextField fx:id="tokenField" promptText="Technician JWT"/></HBox>
+            <HBox spacing="8"><Button text="Refresh occupancy" onAction="#refreshOccupancy"/><TextField fx:id="bookingIdField" promptText="Booking UUID"/><Button text="Check in" onAction="#checkIn"/><Button text="Check out" onAction="#checkOut"/></HBox>
+            <HBox spacing="8"><TextField fx:id="resourceIdField" promptText="Resource UUID"/><TextField fx:id="maintenanceDescriptionField" promptText="Maintenance description"/><Button text="Start maintenance" onAction="#beginMaintenance"/><Button text="Return to service" onAction="#returnToService"/></HBox>
+            <Label fx:id="statusLabel" text="Awaiting refresh."/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="occupancyTable">
+            <columns>
+                <TableColumn fx:id="resourceColumn" text="Resource" prefWidth="180"/>
+                <TableColumn fx:id="statusColumn" text="Resource status" prefWidth="130"/>
+                <TableColumn fx:id="bookingColumn" text="Booking status" prefWidth="130"/>
+                <TableColumn fx:id="nextBookingColumn" text="Next booking" prefWidth="220"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>
